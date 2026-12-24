@@ -1,0 +1,1000 @@
+{
+  "corpus": {
+    "pages": 159,
+    "chunks": 2893,
+    "chunk_max_chars": 900,
+    "chunk_overlap_chars": 120,
+    "top_k": 5
+  },
+  "summary": {
+    "retriever": "bm25",
+    "generator": "extractive",
+    "questions": 35,
+    "answerable_questions": 29,
+    "unanswerable_questions": 6,
+    "retrieval": {
+      "recall_at_1_pct": 51.7,
+      "recall_at_3_pct": 72.4,
+      "recall_at_5_pct": 82.8,
+      "mrr": 0.6218,
+      "ndcg_at_5": 1.4157
+    },
+    "answers": {
+      "answered_pct": 100.0,
+      "grounded_pct": 100.0,
+      "fact_coverage_pct": 75.9,
+      "abstention_on_unanswerable_pct": 0.0
+    },
+    "latency_ms": {
+      "mean": 2.0375,
+      "p50": 1.608,
+      "p95": 4.63,
+      "max": 11.341
+    }
+  },
+  "results": [
+    {
+      "id": "q01",
+      "question": "How do you declare a path parameter in a FastAPI route?",
+      "answerable": true,
+      "gold_page": "tutorial/path-params.md",
+      "retrieved_pages": [
+        "how-to/extending-openapi.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/body.md",
+        "tutorial/path-params.md",
+        "tutorial/path-params-numeric-validations.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.25,
+      "ndcg_at_5": 0.43067655807339306,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "how-to__extending-openapi#692",
+        "tutorial__path-params-numeric-validations#2581"
+      ],
+      "latency_ms": 4.63,
+      "answer": "FastAPI will traverse that route tree to collect the effective path operations. For example, to declare a `title` metadata value for the path parameter `item_id` you can type:\n\n[code sample: ../../docs_src/path_params_numeric_validations/tutorial001.py hl[10]]\n\n/// note\n\nA path parameter is always required because it has to be part of the URL path. It can include route candidates that FastAPI uses internally for included routers, not only final `APIRoute` objects."
+    },
+    {
+      "id": "q02",
+      "question": "How do you declare an optional query parameter that defaults to None?",
+      "answerable": true,
+      "gold_page": "tutorial/query-params.md",
+      "retrieved_pages": [
+        "tutorial/cookie-param-models.md",
+        "tutorial/header-param-models.md",
+        "tutorial/query-params.md",
+        "tutorial/query-param-models.md",
+        "release-notes.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg_at_5": 0.5,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "tutorial__cookie-param-models#2352",
+        "tutorial__query-param-models#2617",
+        "tutorial__query-params#2653"
+      ],
+      "latency_ms": 2.555,
+      "answer": "The same way, you can declare optional query parameters, by setting their default to `None`:\n\n[code sample: ../../docs_src/query_params/tutorial002.py hl[7]]\n\nIn this case, the function parameter `q` will be optional, and will be `None` by default. Declare a query parameter model with `| None` and a default of `None` to make the group optional. Declare a cookie parameter model with `| None` and a default of `None` to make the group optional."
+    },
+    {
+      "id": "q03",
+      "question": "How do you declare a request body with a Pydantic model?",
+      "answerable": true,
+      "gold_page": "tutorial/body.md",
+      "retrieved_pages": [
+        "tutorial/cookie-param-models.md",
+        "tutorial/header-param-models.md",
+        "tutorial/query-param-models.md",
+        "tutorial/body.md",
+        "tutorial/request-form-models.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.25,
+      "ndcg_at_5": 0.43067655807339306,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "tutorial__cookie-param-models#2347",
+        "tutorial__header-param-models#2524",
+        "tutorial__query-param-models#2612"
+      ],
+      "latency_ms": 2.513,
+      "answer": "Declare the **cookie** parameters that you need in a **Pydantic model**, and then declare the parameter as `Cookie`:\n\n[code sample: ../../docs_src/cookie_param_models/tutorial001.py hl[9:12,16]]\n\n**FastAPI** will **extract** the data for **each field** from the **cookies** received in the request and give you the Pydantic model you defined. Declare the **header parameters** that you need in a **Pydantic model**, and then declare the parameter as `Header`:\n\n[code sample: ../../docs_src/header_param_models/tutorial001.py hl[9:14,18]]\n\n**FastAPI** will **extract** the data for **each field** from"
+    },
+    {
+      "id": "q04",
+      "question": "What command starts the FastAPI development server?",
+      "answerable": true,
+      "gold_page": "tutorial/first-steps.md",
+      "retrieved_pages": [
+        "index.md",
+        "fastapi-cli.md",
+        "tutorial/first-steps.md",
+        "deployment/manually.md",
+        "deployment/manually.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg_at_5": 0.5,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "fastapi-cli#593",
+        "index#764",
+        "tutorial__first-steps#2493"
+      ],
+      "latency_ms": 3.487,
+      "answer": "```\n\n</div>\n\n<details markdown=\"1\">\n<summary>About the command <code>fastapi dev</code>...</summary>\n\nThe command `fastapi dev` reads your `main.py` file automatically, detects the **FastAPI** app in it, and starts a server using [Uvicorn](https://uvicorn.dev). To run your FastAPI app for development, you can use the `fastapi dev` command:\n\n<div class=\"termy\">\n\n```console\n$ <font color=\"#4E9A06\">fastapi</font> dev\n\n  <span style=\"background-color:#009485\"><font color=\"#D3D7CF\"> FastAPI </font></span>  Starting development server 🚀\n\n             Searching for package file structure from directo"
+    },
+    {
+      "id": "q05",
+      "question": "Which exception do you raise to return an HTTP error with a status code?",
+      "answerable": true,
+      "gold_page": "tutorial/handling-errors.md",
+      "retrieved_pages": [
+        "tutorial/handling-errors.md",
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "tutorial/handling-errors.md",
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "release-notes.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.5,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "release-notes#1689",
+        "tutorial__dependencies__dependencies-with-yield#2404",
+        "tutorial__dependencies__dependencies-with-yield#2406"
+      ],
+      "latency_ms": 2.404,
+      "answer": "HTTPException)\n        opt handle\n            dep -->> dep: Can catch exception, raise a new HTTPException, raise other exception\n        end\n        handler -->> client: HTTP error response\n    end\n\n    operation ->> client: Return response to client\n    Note over client,operation: Response is already sent, can't change it anymore\n    opt Tasks\n        operation -->> tasks: Send background tasks\n    end\n    opt Raise other exception\n        tasks -->> tasks: Handle exceptions in the background task code\n    end\n    Note over dep: Return the connection to the pool\n    Note over client,tasks: A"
+    },
+    {
+      "id": "q06",
+      "question": "How do you run work after the response has been returned?",
+      "answerable": true,
+      "gold_page": "tutorial/background-tasks.md",
+      "retrieved_pages": [
+        "advanced/advanced-dependencies.md",
+        "release-notes.md",
+        "fastapi-people.md",
+        "release-notes.md",
+        "advanced/stream-data.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "advanced__advanced-dependencies#34",
+        "release-notes#1283"
+      ],
+      "latency_ms": 1.861,
+      "answer": "Before FastAPI 0.118.0, if you used a dependency with `yield`, it would run the exit code after the *path operation function* returned but right before sending the response. Before FastAPI 0.118.0, if you used a dependency with `yield`, it would run the exit code after the *path operation function* returned but right before sending the response. This change also meant that if you returned a `StreamingResponse`, the exit code of the dependency with `yield` would have been already run."
+    },
+    {
+      "id": "q07",
+      "question": "How do you declare a dependency with Depends?",
+      "answerable": true,
+      "gold_page": "tutorial/dependencies/index.md",
+      "retrieved_pages": [
+        "advanced/security/oauth2-scopes.md",
+        "tutorial/dependencies/classes-as-dependencies.md",
+        "tutorial/dependencies/index.md",
+        "tutorial/security/get-current-user.md",
+        "release-notes.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg_at_5": 0.5,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__security__oauth2-scopes#236",
+        "tutorial__dependencies__classes-as-dependencies#2385"
+      ],
+      "latency_ms": 1.0,
+      "answer": "And the dependency function `get_current_active_user` can also declare sub-dependencies, not only with `Depends` but also with `Security`. ///\n\n```Python\ncommons: CommonQueryParams = Depends()\n```\n\n////\n\nYou declare the dependency as the type of the parameter, and you use `Depends()` without any parameter, instead of having to write the full class *again* inside of `Depends(CommonQueryParams)`. You can use `Security` to declare dependencies (just like `Depends`), but `Security` also receives a parameter `scopes` with a list of scopes (strings)."
+    },
+    {
+      "id": "q09",
+      "question": "How do you use a SQLAlchemy session as a dependency with yield?",
+      "answerable": true,
+      "gold_page": "tutorial/sql-databases.md",
+      "retrieved_pages": [
+        "tutorial/sql-databases.md",
+        "advanced/advanced-dependencies.md",
+        "advanced/advanced-dependencies.md",
+        "release-notes.md",
+        "advanced/advanced-dependencies.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__advanced-dependencies#34",
+        "advanced__advanced-dependencies#36",
+        "release-notes#1283"
+      ],
+      "latency_ms": 1.608,
+      "answer": "For example, if you had a database session in a dependency with `yield`, the `StreamingResponse` would not be able to use that session while streaming data because the session would have already been closed in the exit code after `yield`. For example, imagine you have code that uses a database session in a dependency with `yield` only to verify a user, but the database session is never used again in the *path operation function*, only in the dependency, **and** the response takes a long time to be sent, like a `StreamingResponse` that sends data slowly, but for some reason doesn't use the data"
+    },
+    {
+      "id": "q10",
+      "question": "How do you enable Cross-Origin Resource Sharing?",
+      "answerable": true,
+      "gold_page": "tutorial/cors.md",
+      "retrieved_pages": [
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.9484591188793923,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "tutorial__cors#2359",
+        "tutorial__cors#2364",
+        "tutorial__cors#2368"
+      ],
+      "latency_ms": 0.874,
+      "answer": "[CORS or \"Cross-Origin Resource Sharing\"](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS) refers to the situations when a frontend running in a browser has JavaScript code that communicates with a backend, and the backend is in a different \"origin\" than the frontend. For more info about <abbr title=\"Cross-Origin Resource Sharing\">CORS</abbr>, check the [Mozilla CORS documentation](https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS). The following arguments are supported:\n\n* `allow_origins` - A list of origins that should be permitted to make cross-origin requests."
+    },
+    {
+      "id": "q11",
+      "question": "How do you serve static files such as images and CSS?",
+      "answerable": true,
+      "gold_page": "tutorial/static-files.md",
+      "retrieved_pages": [
+        "reference/staticfiles.md",
+        "how-to/custom-docs-ui-assets.md",
+        "how-to/custom-docs-ui-assets.md",
+        "how-to/custom-docs-ui-assets.md",
+        "advanced/templates.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "how-to__custom-docs-ui-assets#664",
+        "how-to__custom-docs-ui-assets#675",
+        "reference__staticfiles#852"
+      ],
+      "latency_ms": 1.143,
+      "answer": "You can use the `StaticFiles` class to serve static files, like JavaScript, CSS, images, etc. By default, those files are served from a <abbr title=\"Content Delivery Network: A service, normally composed of several servers, that provides static files, like JavaScript and CSS. ```\n\nThat confirms that you are being able to serve static files from your app, and that you placed the static files for the docs in the correct place."
+    },
+    {
+      "id": "q12",
+      "question": "How do you render an HTML template with Jinja2?",
+      "answerable": true,
+      "gold_page": "advanced/templates.md",
+      "retrieved_pages": [
+        "advanced/templates.md",
+        "advanced/templates.md",
+        "advanced/templates.md",
+        "advanced/templates.md",
+        "advanced/templates.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.9484591188793923,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "advanced__templates#303",
+        "advanced__templates#306",
+        "advanced__templates#308"
+      ],
+      "latency_ms": 0.822,
+      "answer": "* Use the `templates` you created to render and return a `TemplateResponse`, pass the name of the template, the request object, and a \"context\" dictionary with key-value pairs to be used inside of the Jinja2 template. For links to the same site, you can use the `.path` attribute to get only the URL path, for example, in `templates/item_path.html`:\n\n```jinja hl_lines=\"4 7\"\n{!../../docs_src/templates/templates/item_path.html!}\n```\n\nPass the template's name to `TemplateResponse`:\n\n[code sample: ../../docs_src/templates/tutorial002.py ln[14:18] hl[17]]\n\nWith the same example, the item link would r"
+    },
+    {
+      "id": "q13",
+      "question": "How do you accept a file upload in an endpoint?",
+      "answerable": true,
+      "gold_page": "tutorial/request-files.md",
+      "retrieved_pages": [
+        "tutorial/request-files.md",
+        "advanced/request-body-limits.md",
+        "advanced/strict-content-type.md",
+        "release-notes.md",
+        "tutorial/frontend.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "advanced__request-body-limits#197",
+        "advanced__strict-content-type#286",
+        "release-notes#879"
+      ],
+      "latency_ms": 0.925,
+      "answer": "For example, if you're streaming an upload to a temporary file, finish reading it before you publish the file. An endpoint declared this way can accept JSON sent as `text/plain` even with `strict_content_type=True`. * 🐛 Fix multiple file upload pickers in Swagger UI."
+    },
+    {
+      "id": "q14",
+      "question": "How do you filter the response data with a response model?",
+      "answerable": true,
+      "gold_page": "tutorial/response-model.md",
+      "retrieved_pages": [
+        "how-to/general.md",
+        "tutorial/response-model.md",
+        "tutorial/response-model.md",
+        "advanced/response-directly.md",
+        "advanced/response-change-status-code.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg_at_5": 1.1309297535714575,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "how-to__general#701",
+        "tutorial__response-model#2706"
+      ],
+      "latency_ms": 1.409,
+      "answer": "To ensure that you don't return more data than you should, read the docs for [Tutorial - Response Model - Return Type](../tutorial/response-model.md). We want FastAPI to keep **filtering** the data using the response model. So that even though the function returns more data, the response will only include the fields declared in the response model."
+    },
+    {
+      "id": "q15",
+      "question": "How do you return a custom HTTP status code from an endpoint?",
+      "answerable": true,
+      "gold_page": "tutorial/response-status-code.md",
+      "retrieved_pages": [
+        "advanced/response-change-status-code.md",
+        "tutorial/response-status-code.md",
+        "advanced/additional-status-codes.md",
+        "tutorial/response-status-code.md",
+        "advanced/custom-response.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.5,
+      "ndcg_at_5": 1.0616063116448506,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__response-change-status-code#203",
+        "tutorial__response-status-code#2728"
+      ],
+      "latency_ms": 1.866,
+      "answer": "For example, imagine that you want to return an HTTP status code of \"OK\" `200` by default. But if the data didn't exist, you want to create it, and return an HTTP status code of \"CREATED\" `201`. wrong at some part in your application code, or server, it will automatically return one of these status codes."
+    },
+    {
+      "id": "q16",
+      "question": "How do you validate that a numeric path parameter is greater than zero?",
+      "answerable": true,
+      "gold_page": "tutorial/path-params-numeric-validations.md",
+      "retrieved_pages": [
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/path-params-numeric-validations.md",
+        "tutorial/path-params-numeric-validations.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.9484591188793923,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "tutorial__path-params-numeric-validations#2588",
+        "tutorial__path-params-numeric-validations#2589"
+      ],
+      "latency_ms": 1.639,
+      "answer": "And you can also declare numeric validations:\n\n* `gt`: `g`reater `t`han\n* `ge`: `g`reater than or `e`qual\n* `lt`: `l`ess `t`han\n* `le`: `l`ess than or `e`qual\n\n/// note\n\n`Query`, `Path`, and other classes you will see later are subclasses of a common `Param` class. Here's where it becomes important to be able to declare <abbr title=\"greater than\"><code>gt</code></abbr> and not just <abbr title=\"greater than or equal\"><code>ge</code></abbr>. As with it you can require, for example, that a value must be greater than `0`, even if it is less than `1`."
+    },
+    {
+      "id": "q17",
+      "question": "How do you add a maximum length validation to a query parameter?",
+      "answerable": true,
+      "gold_page": "tutorial/query-params-str-validations.md",
+      "retrieved_pages": [
+        "tutorial/query-params-str-validations.md",
+        "tutorial/query-params-str-validations.md",
+        "tutorial/query-params-str-validations.md",
+        "tutorial/body-nested-models.md",
+        "tutorial/query-params-str-validations.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.5177825608059994,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "tutorial__query-params-str-validations#2623"
+      ],
+      "latency_ms": 1.87,
+      "answer": "Now that we have this `Annotated` where we can put more information (in this case some additional validation), add `Query` inside of `Annotated`, and set the parameter `max_length` to `50`:\n\n[code sample: ../../docs_src/query_params_str_validations/tutorial002.py hl[9]]\n\nNotice that the default value is still `None`, so the parameter is still optional. But now, having `Query(max_length=50)` inside of `Annotated`, we are telling FastAPI that we want it to have **additional validation** for this value, we want it to have maximum 50 characters. 😎\n\n/// tip\n\nHere we are using `Query()` because this"
+    },
+    {
+      "id": "q18",
+      "question": "How do you add a custom middleware to an application?",
+      "answerable": true,
+      "gold_page": "advanced/middleware.md",
+      "retrieved_pages": [
+        "advanced/middleware.md",
+        "tutorial/middleware.md",
+        "tutorial/middleware.md",
+        "how-to/custom-request-and-route.md",
+        "tutorial/frontend.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 1.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__middleware#140",
+        "tutorial__middleware#2563",
+        "tutorial__middleware#2568"
+      ],
+      "latency_ms": 11.341,
+      "answer": "In the main tutorial you read how to add [Custom Middleware](../tutorial/middleware.md) to your application. When you add multiple middlewares using either `@app.middleware()` decorator or `app.add_middleware()` method, each new middleware wraps the application, forming a stack. You can add middleware to **FastAPI** applications."
+    },
+    {
+      "id": "q19",
+      "question": "How do you run startup and shutdown code with a lifespan?",
+      "answerable": true,
+      "gold_page": "advanced/lifespan.md",
+      "retrieved_pages": [
+        "tutorial/dependencies/dependencies-with-yield.md",
+        "advanced/async-tests.md",
+        "advanced/lifespan.md",
+        "advanced/lifespan.md",
+        "tutorial/dependencies/dependencies-with-yield.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.3333333333333333,
+      "ndcg_at_5": 0.9306765580733931,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__async-tests#52",
+        "tutorial__dependencies__dependencies-with-yield#2398"
+      ],
+      "latency_ms": 1.564,
+      "answer": "Some resources need to stay open for the application's whole **lifespan**, from startup to shutdown. With `Depends(get_http_client, scope=\"lifespan\")`, FastAPI calls the dependency once at startup, shares the client across requests, and runs the cleanup after `yield` at shutdown. ///\n\n/// warning\n\nIf your app needs startup and shutdown to run, use `async with LifespanManager(app) as manager` around the `AsyncClient` block."
+    },
+    {
+      "id": "q20",
+      "question": "How do you read settings from environment variables with pydantic-settings?",
+      "answerable": true,
+      "gold_page": "advanced/settings.md",
+      "retrieved_pages": [
+        "advanced/settings.md",
+        "advanced/settings.md",
+        "advanced/settings.md",
+        "advanced/settings.md",
+        "advanced/settings.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.9484591188793923,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__settings#251",
+        "advanced__settings#253",
+        "advanced__settings#255"
+      ],
+      "latency_ms": 1.451,
+      "answer": "///\n\nThen, when you create an instance of that `Settings` class (in this case, in the `settings` object), Pydantic will read the environment variables in a case-insensitive way, so, an upper-case variable `APP_NAME` will still be read for the attribute `app_name`. Fortunately, Pydantic provides a great utility to handle these settings coming from environment variables with [Pydantic: Settings management](https://pydantic.dev/docs/validation/latest/concepts/pydantic_settings/). For this reason it's common to provide them in environment variables that are read by the application."
+    },
+    {
+      "id": "q21",
+      "question": "How do you build a Docker image that runs the app with uvicorn?",
+      "answerable": true,
+      "gold_page": "deployment/docker.md",
+      "retrieved_pages": [
+        "deployment/docker.md",
+        "deployment/docker.md",
+        "deployment/docker.md",
+        "deployment/docker.md",
+        "deployment/server-workers.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.5616063116448506,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "deployment__docker#491",
+        "deployment__docker#515"
+      ],
+      "latency_ms": 1.322,
+      "answer": "* Build your FastAPI image:\n\n<div class=\"termy\">\n\n```console\n$ docker build -t myimage . ---> 100%\n```\n\n</div>\n\n/// tip\n\nNotice the `.` at the end, it's equivalent to `./`, it tells Docker the directory to use to build the container image. There used to be an official FastAPI Docker image: [tiangolo/uvicorn-gunicorn-fastapi](https://github.com/tiangolo/uvicorn-gunicorn-fastapi-docker)."
+    },
+    {
+      "id": "q22",
+      "question": "How do you start several worker processes in production?",
+      "answerable": true,
+      "gold_page": "deployment/server-workers.md",
+      "retrieved_pages": [
+        "deployment/concepts.md",
+        "deployment/concepts.md",
+        "deployment/concepts.md",
+        "deployment/docker.md",
+        "deployment/concepts.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "deployment__concepts#453",
+        "deployment__concepts#461",
+        "deployment__docker#509"
+      ],
+      "latency_ms": 1.005,
+      "answer": "But in many cases, you will want to run several worker processes at the same time. Then you could want to have **a single container** with a **process manager** starting **several worker processes** inside. Here are some possible combinations and strategies:\n\n* **Uvicorn** with `--workers`\n    * One Uvicorn **process manager** would listen on the **IP** and **port**, and it would start **multiple Uvicorn worker processes**."
+    },
+    {
+      "id": "q23",
+      "question": "How do you override a dependency inside tests?",
+      "answerable": true,
+      "gold_page": "advanced/testing-dependencies.md",
+      "retrieved_pages": [
+        "advanced/testing-dependencies.md",
+        "advanced/testing-dependencies.md",
+        "advanced/testing-lifespan.md",
+        "advanced/testing-dependencies.md",
+        "advanced/testing-dependencies.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.4484591188793923,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__testing-dependencies#312",
+        "advanced__testing-dependencies#314",
+        "advanced__testing-lifespan#317"
+      ],
+      "latency_ms": 0.95,
+      "answer": "///\n\nThen you can reset your overrides (remove them) by setting `app.dependency_overrides` to be an empty `dict`:\n\n```Python\napp.dependency_overrides = {}\n```\n\n/// tip\n\nIf you want to override a dependency only during some tests, you can set the override at the beginning of the test (inside the test function) and reset it at the end (at the end of the test function). moving the [dependency override](testing-dependencies.md) in `finally` restores the original dependency for later tests. In this case, you can override the dependency that calls that provider, and use a custom dependency that retu"
+    },
+    {
+      "id": "q24",
+      "question": "How do you test an endpoint with TestClient?",
+      "answerable": true,
+      "gold_page": "tutorial/testing.md",
+      "retrieved_pages": [
+        "reference/testclient.md",
+        "advanced/async-tests.md",
+        "advanced/testing-websockets.md",
+        "advanced/async-tests.md",
+        "advanced/testing-lifespan.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__async-tests#48",
+        "reference__testclient#856"
+      ],
+      "latency_ms": 0.67,
+      "answer": "You can use the `TestClient` class to test FastAPI applications without creating an actual HTTP and socket connection, just communicating directly with the FastAPI code. The `TestClient` does some magic inside to call the asynchronous FastAPI application in your normal `def` test functions, using standard pytest. By running our tests asynchronously, we can no longer use the `TestClient` inside our test functions."
+    },
+    {
+      "id": "q25",
+      "question": "How do you return an HTML response directly from an endpoint?",
+      "answerable": true,
+      "gold_page": "advanced/custom-response.md",
+      "retrieved_pages": [
+        "advanced/custom-response.md",
+        "advanced/custom-response.md",
+        "advanced/custom-response.md",
+        "reference/responses.md",
+        "advanced/custom-response.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.5177825608059994,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__custom-response#78",
+        "advanced__custom-response#82",
+        "advanced__custom-response#83"
+      ],
+      "latency_ms": 1.288,
+      "answer": "To return a response with HTML directly from **FastAPI**, use `HTMLResponse`. As seen in [Return a Response directly](response-directly.md), you can also override the response directly in your *path operation*, by returning it. You can override it by returning a `Response` directly as seen in [Return a Response directly](response-directly.md)."
+    },
+    {
+      "id": "q26",
+      "question": "How do you define a WebSocket endpoint?",
+      "answerable": true,
+      "gold_page": "advanced/websockets.md",
+      "retrieved_pages": [
+        "advanced/opentelemetry.md",
+        "reference/websockets.md",
+        "reference/httpconnection.md",
+        "reference/websockets.md",
+        "advanced/websockets.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 0.2,
+      "ndcg_at_5": 0.38685280723454163,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "reference__httpconnection#826",
+        "reference__websockets#858",
+        "reference__websockets#859"
+      ],
+      "latency_ms": 0.689,
+      "answer": "Read more about it in the [FastAPI docs for WebSockets](https://fastapi.tiangolo.com/advanced/websockets/)\n\nIt is provided directly by Starlette, but you can import it from `fastapi`:\n\n```python\nfrom fastapi import WebSocket\n```\n\n/// tip\n\nWhen you want to define dependencies that should be compatible with both HTTP and WebSockets, you can define a parameter that takes an `HTTPConnection` instead of a `Request` or a `WebSocket`. When you want to define dependencies that should be compatible with both HTTP and WebSockets, you can define a parameter that takes an `HTTPConnection` instead of a `Re"
+    },
+    {
+      "id": "q27",
+      "question": "How do you split an application across multiple files with APIRouter?",
+      "answerable": true,
+      "gold_page": "tutorial/bigger-applications.md",
+      "retrieved_pages": [
+        "tutorial/bigger-applications.md",
+        "tutorial/bigger-applications.md",
+        "tutorial/bigger-applications.md",
+        "tutorial/bigger-applications.md",
+        "tutorial/bigger-applications.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.9484591188793923,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "tutorial__bigger-applications#2283",
+        "tutorial__bigger-applications#2292"
+      ],
+      "latency_ms": 1.364,
+      "answer": "///\n\nWith `app.include_router()` we can add each `APIRouter` to the main `FastAPI` application. /// note | Technical Details\n\nFastAPI keeps the original `APIRouter` and its `APIRoute`s active when the router is included in the main application. The same way you can include an `APIRouter` in a `FastAPI` application, you can include an `APIRouter` in another `APIRouter` using:\n\n```Python\nrouter.include_router(other_router)\n```\n\nYou can do this before or after including `router` in the `FastAPI` app."
+    },
+    {
+      "id": "q28",
+      "question": "How do you add OpenTelemetry instrumentation to the app?",
+      "answerable": true,
+      "gold_page": "advanced/opentelemetry.md",
+      "retrieved_pages": [
+        "advanced/opentelemetry.md",
+        "advanced/opentelemetry.md",
+        "advanced/opentelemetry.md",
+        "advanced/opentelemetry.md",
+        "advanced/opentelemetry.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.9484591188793923,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "advanced__opentelemetry#175",
+        "advanced__opentelemetry#176"
+      ],
+      "latency_ms": 1.408,
+      "answer": "instrumentation guide](https://opentelemetry.io/docs/languages/python/instrumentation/) for more configuration options. See [OpenTelemetry's Python instrumentation guide](https://opentelemetry.io/docs/languages/python/instrumentation/) for more configuration options. /// warning\n\nOpenTelemetry uses global providers by default."
+    },
+    {
+      "id": "q29",
+      "question": "How do you configure CORS to allow credentials and specific origins?",
+      "answerable": true,
+      "gold_page": "tutorial/cors.md",
+      "retrieved_pages": [
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md",
+        "tutorial/cors.md"
+      ],
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_5": 2.9484591188793923,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "tutorial__cors#2362",
+        "tutorial__cors#2363"
+      ],
+      "latency_ms": 1.128,
+      "answer": "[code sample: ../../docs_src/cors/tutorial001.py hl[2,6:11,13:19]]\n\n\nThe default parameters used by the `CORSMiddleware` implementation are restrictive by default, so you'll need to explicitly enable particular origins, methods, or headers, in order for browsers to be permitted to use them in a Cross-Domain context. But that will only allow certain types of communication, excluding everything that involves credentials: Cookies, Authorization headers like those used with Bearer Tokens, etc. You can configure it in your **FastAPI** application using the `CORSMiddleware`."
+    },
+    {
+      "id": "q30",
+      "question": "How do you add a description and tags to an endpoint for the docs?",
+      "answerable": true,
+      "gold_page": "tutorial/path-operation-configuration.md",
+      "retrieved_pages": [
+        "tutorial/metadata.md",
+        "how-to/general.md",
+        "how-to/general.md",
+        "tutorial/metadata.md",
+        "tutorial/response-model.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": true,
+      "citations": [
+        "how-to__general#703",
+        "how-to__general#704",
+        "tutorial__metadata#2556"
+      ],
+      "latency_ms": 1.864,
+      "answer": "To add tags to your *path operations*, and group them in the docs UI, read the docs for [Tutorial - Path Operation Configurations - Tags](../tutorial/path-operation-configuration.md#tags). To add a summary and description to your *path operations*, and show them in the docs UI, read the docs for [Tutorial - Path Operation Configurations - Summary and Description](../tutorial/path-operation-configuration.md#summary-and-description). You can also add additional metadata for the different tags used to group your path operations with the parameter `openapi_tags`."
+    },
+    {
+      "id": "u01",
+      "question": "What is the monthly price of the FastAPI Cloud enterprise plan?",
+      "answerable": false,
+      "gold_page": "",
+      "retrieved_pages": [
+        "deployment/fastapicloud.md",
+        "deployment/cloud.md",
+        "deployment/cloud.md",
+        "index.md",
+        "deployment/fastapicloud.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "deployment__cloud#431",
+        "deployment__fastapicloud#522"
+      ],
+      "latency_ms": 2.482,
+      "answer": "You can deploy FastAPI apps to any cloud provider you choose. Follow your cloud provider's guides to deploy FastAPI apps with them. **[FastAPI Cloud](https://fastapicloud.com)** is built by the same author and team behind **FastAPI**."
+    },
+    {
+      "id": "u02",
+      "question": "How do I run Celery workers with FastAPI?",
+      "answerable": false,
+      "gold_page": "",
+      "retrieved_pages": [
+        "deployment/docker.md",
+        "deployment/server-workers.md",
+        "deployment/server-workers.md",
+        "deployment/server-workers.md",
+        "deployment/server-workers.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "deployment__docker#507",
+        "deployment__server-workers#564",
+        "deployment__server-workers#574"
+      ],
+      "latency_ms": 2.296,
+      "answer": "CMD [\"fastapi\", \"run\", \"app/main.py\", \"--port\", \"80\", \"--workers\", \"4\"]\n```\n\n1. You can start multiple workers with the `--workers` command line option:\n\n//// tab | `fastapi`\n\nIf you use the `fastapi` command:\n\n<div class=\"termy\">\n\n```console\n$ <font color=\"#4E9A06\">fastapi</font> run --workers 4 <u style=\"text-decoration-style:solid\">main.py</u>\n\n  <span style=\"background-color:#009485\"><font color=\"#D3D7CF\"> FastAPI </font></span>  Starting production server 🚀\n\n             Searching for package file structure from directories with\n             <font color=\"#3465A4\">__init__.py</font> files\n"
+    },
+    {
+      "id": "u03",
+      "question": "What is the recommended shard key for MongoDB Atlas with FastAPI?",
+      "answerable": false,
+      "gold_page": "",
+      "retrieved_pages": [
+        "learn/index.md",
+        "advanced/additional-responses.md",
+        "reference/security/index.md",
+        "advanced/additional-responses.md",
+        "features.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "advanced__additional-responses#13",
+        "learn__index#790"
+      ],
+      "latency_ms": 2.279,
+      "answer": "You could consider this a **book**, a **course**, the **official** and recommended way to learn FastAPI. Here are the introductory sections and the tutorials to learn **FastAPI**. For those cases, you can use the Python technique of \"unpacking\" a `dict` with `**dict_to_unpack`:\n\n```Python\nold_dict = {\n    \"old key\": \"old value\",\n    \"second old key\": \"second old value\",\n}\nnew_dict = {**old_dict, \"new key\": \"new value\"}\n```\n\nHere, `new_dict` will contain all the key-value pairs from `old_dict` plus the new key-value pair:\n\n```Python\n{\n    \"old key\": \"old value\",\n    \"second old key\": \"second ol"
+    },
+    {
+      "id": "u04",
+      "question": "Which AWS Lambda memory size does FastAPI recommend for production?",
+      "answerable": false,
+      "gold_page": "",
+      "retrieved_pages": [
+        "release-notes.md",
+        "deployment/concepts.md",
+        "advanced/request-body-limits.md",
+        "index.md",
+        "tutorial/request-files.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "index#757",
+        "release-notes#2142",
+        "tutorial__request-files#2662"
+      ],
+      "latency_ms": 2.525,
+      "answer": "* Add article to [External Links](https://fastapi.tiangolo.com/external-links/): [How to continuously deploy a FastAPI to AWS Lambda with AWS SAM](https://iwpnd.pw/articles/2020-01/deploy-fastapi-to-aws-lambda). lix</strong> <a href=\"https://netflixtechblog.com/introducing-dispatch-da4b8a2a8072\"><small>(ref)</small></a></div>\n\n---\n\n\"_If anyone is looking to build a production Python API, I would highly recommend **FastAPI**. * It uses a \"spooled\" file:\n    * A file stored in memory up to a maximum size limit, and after passing this limit it will be stored on disk."
+    },
+    {
+      "id": "u05",
+      "question": "How do I configure a Kubernetes HPA based on FastAPI latency?",
+      "answerable": false,
+      "gold_page": "",
+      "retrieved_pages": [
+        "deployment/docker.md",
+        "deployment/docker.md",
+        "deployment/docker.md",
+        "deployment/docker.md",
+        "deployment/server-workers.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "deployment__docker#478",
+        "deployment__docker#499",
+        "deployment__docker#519"
+      ],
+      "latency_ms": 2.336,
+      "answer": "🚀\n\nI'll show you how to build a **Docker image** for FastAPI **from scratch**, based on the **official Python** image. /// tip\n\nTraefik has integrations with Docker, Kubernetes, and others, so it's very easy to set up and configure HTTPS for your containers with it. with **Docker** and **Kubernetes**) it becomes fairly straightforward to handle all the **deployment concepts**:\n\n* HTTPS\n* Running on startup\n* Restarts\n* Replication (the number of processes running)\n* Memory\n* Previous steps before starting\n\nIn most cases, you probably won't want to use any base image, and instead **build a cont"
+    },
+    {
+      "id": "u06",
+      "question": "What is the maximum number of requests per second a single FastAPI worker can serve?",
+      "answerable": false,
+      "gold_page": "",
+      "retrieved_pages": [
+        "advanced/request-body-limits.md",
+        "deployment/docker.md",
+        "deployment/server-workers.md",
+        "deployment/docker.md",
+        "deployment/docker.md"
+      ],
+      "recall_at_1": 0.0,
+      "recall_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "reciprocal_rank": 0.0,
+      "ndcg_at_5": 0.0,
+      "answered": true,
+      "grounded": true,
+      "contains_facts": false,
+      "citations": [
+        "advanced__request-body-limits#200",
+        "deployment__docker#497"
+      ],
+      "latency_ms": 2.746,
+      "answer": "Use `fastapi run` to serve your application in the single file `main.py`. When you pass the file to `fastapi run` it will detect automatically that it is a single file and not part of a package and will know how to import it and serve your FastAPI app. [code sample: ../../docs_src/request_body_limits/tutorial002.py hl[5,13]]\n\n* `max_fields` sets the maximum number of text fields."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+digraph rag {
+  rankdir=LR;
+  graph [fontname="Helvetica", bgcolor="white", pad="0.3", nodesep="0.35", ranksep="0.55"];
+  node  [fontname="Helvetica", shape=box, style="rounded,filled", fillcolor="#f7f9fc", color="#8a94a6", penwidth=1.2, fontsize=11];
+  edge  [fontname="Helvetica", color="#8a94a6", arrowsize=0.7, fontsize=9];
+
+  question [label="Question", fillcolor="#e8f0fe"];
+  gold     [label="Gold set\n35 labelled questions", fillcolor="#eef7ee"];
+  corpus   [label="Corpus\n159 pages -> 2,892 chunks", fillcolor="#eef7ee"];
+
+  subgraph cluster_pipeline {
+    label="rag-eval-lab";
+    fontsize=12; color="#5b6b8c"; style="rounded,dashed";
+
+    retrieve [label="Retriever\nBM25 | TF-IDF | hybrid RRF"];
+    answer   [label="Generator\nextractive | OpenAI-compatible"];
+    score    [label="Scorer\nrecall@k, MRR, nDCG, grounding, facts"];
+    report   [label="JSON report\nsummary + per-question rows"];
+    gate     [label="Quality gate\nrecall@5 >= 80%, grounded >= 80%"];
+  }
+
+  ci [label="GitHub Actions CI", fillcolor="#f2eefb"];
+
+  question -> retrieve;
+  corpus -> retrieve;
+  retrieve -> answer -> score;
+  gold -> score;
+  score -> report -> gate -> ci;
+  gate -> ci [style=dotted, label="fails the build"];
+}
